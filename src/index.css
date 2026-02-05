@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-text-secondary: #808080;
+  --color-span-options: #019a60;
+  --color-button-principal: #01ac6b;
+  --color-icon-bg: #042c21;
+  --color-icon-color: #00bf76;
+  --color-icon-border: #03583a;
+
+  --color-background: oklch(0.13 0.01 260);
+  --color-primary: oklch(0.7 0.18 160);
+  --color-primary-foreground: oklch(0.13 0.01 260);
+
+  --font-sans: "Geist", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: oklch(0.13 0.01 260);
+}
