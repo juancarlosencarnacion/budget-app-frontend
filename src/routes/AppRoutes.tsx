@@ -1,9 +1,12 @@
 import { Routes, Route } from "react-router-dom";
 
-import Login from "../pages/Login";
-import Register from "../pages/Register";
+import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
 
 import Dashboard from "../pages/Dashboard";
+import Categories from "../pages/Categories";
+import Expenses from "../pages/Expenses";
+
 import PrivateRoute from "../routes/PrivateRoute";
 
 import PublicRoute from "../routes/PublicRoute";
@@ -49,6 +52,8 @@ export default function AppRoutes() {
           }
         >
           <Route path="/" element={<Dashboard />} />
+          <Route path="/categories" element={<Categories />} />
+          <Route path="/expenses" element={<Expenses />} />
         </Route>
       </Routes>
     </AnimatePresence>

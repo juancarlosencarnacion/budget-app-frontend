@@ -10,7 +10,7 @@ export default function PageTransition({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: .5, ease: "easeOut" }}
+      transition={{ duration: .2, ease: "easeOut" }}
       className="h-full w-full bg-background"
     >
       {children}

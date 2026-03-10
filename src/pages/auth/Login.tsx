@@ -1,15 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
-import { login } from "../api/auth.api";
-import { useAuthStore } from "../store/auth.store";
+import { login } from "../../api/auth.api";
+import { useAuthStore } from "../../store/auth.store";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 // ICONS
-import { Wallet, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import IconTitleApp from "../../components/layout/IconTitleApp";
 
 import { toast } from "sonner";
 
-import InputForm from "../components/form/InputForm";
+import InputForm from "../../components/form/InputForm";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -19,9 +20,9 @@ export default function Login() {
   const mutation = useMutation({
     mutationFn: login,
     onSuccess: (data) => {
-      toast.success("Welcome back 👋", {
-        id: "login",
-      });
+      // toast.success("Welcome back 👋", {
+      //   id: "login",
+      // });
       loginStore(data.token);
       navigate("/", { replace: true });
     },
@@ -36,8 +37,6 @@ export default function Login() {
     <div className="flex justify-between text-white h-screen bg-background px-8">
       {/* <div className=" flex-1"> 
         <div className="absolute inset-0 bg-linear-to-br from-primary/20 via-transparent to-chart-2/10" />
-
-
         <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-chart-2/10 rounded-full blur-3xl" />
         <div>
@@ -47,12 +46,7 @@ export default function Login() {
 
       {/* RIGHT SIDE */}
       <div className="flex flex-col justify-center items-center flex-1">
-        <div className="flex items-center">
-          <div className="bg-icon-bg border-icon-border border p-3 rounded-2xl mr-2">
-            <Wallet className="text-icon-color" />
-          </div>
-          <h2 className="font-bold text-2xl">BudgetFlow</h2>
-        </div>
+        <IconTitleApp />
 
         <div className="text-center my-7">
           <h1 className="text-3xl font-bold ">Welcome back</h1>
@@ -127,15 +121,16 @@ export default function Login() {
             )}
           </button>
 
-          <div className="flex justify-center mt-7 text-text-secondary text-xs gap-1">
+          <div className="flex justify-center mt-8 text-text-secondary text-sm gap-1">
             <span className="">Don't have an account?</span>
-            <span
+            <button
+              type="button"
               className="hover:text-button-principal/80 transition-all 
                 text-button-principal font-medium cursor-pointer"
-                onClick={() => navigate("/register")}
+              onClick={() => navigate("/register")}
             >
               Sign up for free
-            </span>
+            </button>
           </div>
 
           {/* {mutation.isPending && <p>Cargando...</p>} */}

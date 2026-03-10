@@ -1,17 +1,18 @@
 import { useMutation } from "@tanstack/react-query";
-import { register } from "../api/auth.api";
-import { useAuthStore } from "../store/auth.store";
+import { register } from "../../api/auth.api";
+import { useAuthStore } from "../../store/auth.store";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
 // ICONS
-import { Wallet, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import IconTitleApp from "../../components/layout/IconTitleApp";
 
 import { toast } from "sonner";
 
-import InputForm from "../components/form/InputForm";
+import InputForm from "../../components/form/InputForm";
 
-import type { ApiError } from "../types/auth.types";
+import type { ApiError } from "../../types/auth.types";
 
 import { AxiosError } from "axios";
 
@@ -34,9 +35,9 @@ export default function Register() {
   const mutation = useMutation({
     mutationFn: register,
     onSuccess: (data) => {
-      toast.success("Welcome 👋", {
-        id: "register",
-      });
+      // toast.success("Welcome 👋", {
+      //   id: "register",
+      // });
       loginStore(data.token);
       navigate("/", { replace: true });
     },
@@ -69,12 +70,7 @@ export default function Register() {
 
       {/* RIGHT SIDE */}
       <div className="flex flex-col justify-center items-center flex-1">
-        <div className="flex items-center">
-          <div className="bg-icon-bg border-icon-border border p-3 rounded-2xl mr-2">
-            <Wallet className="text-icon-color" />
-          </div>
-          <h2 className="font-bold text-2xl">BudgetFlow</h2>
-        </div>
+        <IconTitleApp />
 
         <div className="text-center my-7">
           <h1 className="text-3xl font-bold ">Create your account</h1>

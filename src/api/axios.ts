@@ -2,9 +2,10 @@ import axios from "axios";
 
 import { useAuthStore } from "../store/auth.store";
 
+const API_URL = import.meta.env.VITE_API_URL
+
 export const api = axios.create({
-  baseURL: "https://87vnmxzg-8080.use2.devtunnels.ms",
-  // baseURL: "http://localhost:8080",
+  baseURL: API_URL,
 });
 
 api.interceptors.request.use((config) => {
@@ -16,3 +17,19 @@ api.interceptors.request.use((config) => {
 
   return config;
 });
+ 
+// If the token is expired the user is going to be redirect to the login
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      // limpiar estado
+      useAuthStore.getState().logout();
+
+      // redirigir
+      window.location.href = "/login";
+    }
+
+    return Promise.reject(error);
+  }
+);
