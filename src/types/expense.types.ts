@@ -38,7 +38,8 @@ export interface ExpenseItemProps {
 
 export interface ExpenseSectionProps {
   dataRecords: [string, ExpenseResponse[]][];
-  totalExpenses: number;
+  // totalExpenses: number;
+  transactionsCount: number;
   onEdit: (expense: ExpenseResponse) => void;
   openModal: () => void;
 }

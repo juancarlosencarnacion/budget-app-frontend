@@ -12,14 +12,14 @@ import { deleteExpense } from "../../api/expense.api";
 
 export default function ExpenseSection({
   dataRecords,
-  totalExpenses,
+  transactionsCount,
   onEdit,
 }: ExpenseSectionProps) {
   const labelExpenses =
-    totalExpenses === 1
+    transactionsCount === 1
       ? `1 transaction`
-      : totalExpenses != undefined
-        ? `${totalExpenses} transactions`
+      : transactionsCount != undefined
+        ? `${transactionsCount} transactions`
         : "0 transactions";
 
   const { data } = useQuery({

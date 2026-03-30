@@ -132,6 +132,31 @@ export default function CategoryModal({ category, closeModal }: ModalProps) {
           onSubmit={handleSubmit(onSubmit)}
           className="flex flex-col gap-5 mt-8"
         >
+          {/* Category Type */}
+          <div className="flex flex-col gap-2">
+            <label htmlFor="categoryType" className="font-medium text-sm">
+              Category Type
+            </label>
+
+            <select
+              {...register("categoryType", { required: true })}
+              id="categoryType"
+              className="bg-[#181B1F] py-2 px-4 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            >
+              {!isEditing && <option value="">Select category type</option>}
+              {(Object.keys(SECTION_CONFIG) as CategoryType[]).map((type) => (
+                <option key={type} value={type}>
+                  {SECTION_CONFIG[type].title}
+                </option>
+              ))}
+            </select>
+
+            {errors.categoryType && (
+              <p className="text-red-500 text-xs">Category Type is required</p>
+            )}
+          </div>
+
+          {/* Category Name */}
           <div className="flex flex-col gap-2">
             <label htmlFor="categoryName" className="font-medium text-sm">
               Category Name
@@ -149,30 +174,7 @@ export default function CategoryModal({ category, closeModal }: ModalProps) {
             )}
           </div>
 
-          <div className="flex flex-col gap-2">
-            <label htmlFor="categoryType" className="font-medium text-sm">
-              Category Type
-            </label>
-
-            <select
-              {...register("categoryType", { required: true })}
-              id="categoryType"
-              className="bg-[#181B1F] py-2 px-4 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary
-"
-            >
-              {!isEditing && <option value="">Select category type</option>}
-              {(Object.keys(SECTION_CONFIG) as CategoryType[]).map((type) => (
-                <option key={type} value={type}>
-                  {SECTION_CONFIG[type].title}
-                </option>
-              ))}
-            </select>
-
-            {errors.categoryType && (
-              <p className="text-red-500 text-xs">Category Type is required</p>
-            )}
-          </div>
-
+          {/* Monthly Budget */}
           <div className="flex flex-col gap-2 ">
             <label htmlFor="monthlyBudget" className="font-medium text-sm">
               Monthly Budget

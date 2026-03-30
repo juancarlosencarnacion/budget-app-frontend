@@ -108,7 +108,7 @@ export default function Expenses() {
         {sortedRecords.length > 0 ? (
           <ExpenseSection
             dataRecords={sortedRecords}
-            totalExpenses={totalExpenses}
+            transactionsCount={sortedRecords.length}
             onEdit={handleEdit}
             openModal={() => setShowModal(true)}
           />

@@ -82,7 +82,6 @@ export default function ExpenseModal({ expense, closeModal }: ModalProps) {
 
   return (
     <div className="fixed z-50 flex justify-center items-center inset-0">
-      
       {/* Blur behind the modal */}
       <div className="absolute inset-0 bg-black/40 backdrop-blur-xs" />
 
@@ -127,6 +126,32 @@ export default function ExpenseModal({ expense, closeModal }: ModalProps) {
           onSubmit={handleSubmit(onSubmit)}
           className="flex flex-col gap-5 mt-8"
         >
+          {/* Category */}
+          <div className="flex flex-col gap-2 cursor-pointer">
+            <label htmlFor="categoryId" className="font-medium text-sm">
+              Category
+            </label>
+
+            <select
+              {...register("categoryId", { required: true })}
+              id="categoryId"
+              className={`bg-[#181B1F] py-2 px-4 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary`}
+            >
+              <option value="" className="text-primary">
+                Select expense
+              </option>
+              {categories?.map((element) => (
+                <option key={element.id} value={element.id}>
+                  {element.name}
+                </option>
+              ))}
+            </select>
+
+            {errors.categoryId && (
+              <p className="text-red-500 text-xs">Category is required</p>
+            )}
+          </div>
+
           {/* Description */}
           <div className="flex flex-col gap-2">
             <label htmlFor="description" className="font-medium text-sm">
@@ -142,32 +167,6 @@ export default function ExpenseModal({ expense, closeModal }: ModalProps) {
 
             {errors.description && (
               <p className="text-red-500 text-xs">Description is required</p>
-            )}
-          </div>
-
-          {/* Amount */}
-          <div className="flex flex-col gap-2 ">
-            <label htmlFor="amount" className="font-medium text-sm">
-              Amount
-            </label>
-            <div className="bg-[#181B1F] flex items-center py-2 px-4 rounded-2xl focus-within:ring-2 focus-within:border-primary focus-within:ring-primary">
-              <span className="text-text-secondary text-sm">DOP</span>
-              <input
-                {...register("amount", {
-                  required: true,
-                  valueAsNumber: true,
-                  setValueAs: (value) =>
-                    value === "" ? undefined : Number(value),
-                })}
-                type="number"
-                step={0.01}
-                id="amount"
-                placeholder="0.00"
-                className="ml-2 w-full focus:outline-none"
-              />
-            </div>
-            {errors.amount && (
-              <p className="text-red-500 text-xs">Amount is required</p>
             )}
           </div>
 
@@ -191,30 +190,29 @@ export default function ExpenseModal({ expense, closeModal }: ModalProps) {
               <p className="text-red-500 text-xs">Date is required</p>
             )}
           </div>
-
-          {/* Category */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="categoryId" className="font-medium text-sm">
-              Category
+          {/* Amount */}
+          <div className="flex flex-col gap-2 ">
+            <label htmlFor="amount" className="font-medium text-sm">
+              Amount
             </label>
-
-            <select
-              {...register("categoryId", { required: true })}
-              id="categoryId"
-              className={`bg-[#181B1F] py-2 px-4 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary`}
-            >
-              <option value="" className="text-primary">
-                Select expense
-              </option>
-              {categories?.map((element) => (
-                <option key={element.id} value={element.id}>
-                  {element.name}
-                </option>
-              ))}
-            </select>
-
-            {errors.categoryId && (
-              <p className="text-red-500 text-xs">Category is required</p>
+            <div className="bg-[#181B1F] flex items-center py-2 px-4 rounded-2xl focus-within:ring-2 focus-within:border-primary focus-within:ring-primary">
+              <span className="text-text-secondary text-sm">DOP</span>
+              <input
+                {...register("amount", {
+                  required: true,
+                  valueAsNumber: true,
+                  setValueAs: (value) =>
+                    value === "" ? undefined : Number(value),
+                })}
+                type="number"
+                step={0.01}
+                id="amount"
+                placeholder="0.00"
+                className="ml-2 w-full focus:outline-none"
+              />
+            </div>
+            {errors.amount && (
+              <p className="text-red-500 text-xs">Amount is required</p>
             )}
           </div>
 
