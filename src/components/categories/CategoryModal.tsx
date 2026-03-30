@@ -14,7 +14,6 @@ import { createCategory, updateCategory } from "../../api/categories.api";
 import { SECTION_CONFIG } from "../../types/category.types";
 import { useEffect } from "react";
 // import { toast } from "sonner";
-// import axios from "axios";
 import { handleApiError } from "../../util/utilities";
 
 interface ModalProps {

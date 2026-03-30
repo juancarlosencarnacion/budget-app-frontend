@@ -4,9 +4,10 @@ import type { ExpenseResponse, RecordsByDate } from "../types/expense.types";
 import { useQuery } from "@tanstack/react-query";
 import { getRecordsByDate } from "../api/expense.api";
 import ExpenseSection from "../components/expenses/ExpenseSection";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import ExpenseModal from "../components/expenses/ExpenseModal";
 import NoExpenses from "../components/expenses/NoExpenses";
+import Loading from "../components/ui/Loading";
 
 type SortedRecords = [string, ExpenseResponse[]][];
 
@@ -49,13 +50,8 @@ export default function Expenses() {
     setEditingExpense(null);
   }
 
-  useEffect(() => {
-    console.log("sortedRecords: ", sortedRecords);
-    console.log("totalExpenses: ", totalExpenses);
-  }, [sortedRecords, totalExpenses]);
-
   if (isLoadingRecordsByDate) {
-    return <div className="text-white">Loading...</div>;
+    return <Loading />;
   }
 
   return (

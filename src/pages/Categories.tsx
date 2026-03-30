@@ -19,6 +19,7 @@ import type {
 } from "../types/category.types";
 
 import NoCategories from "../components/categories/NoCategories";
+import Loading from "../components/ui/Loading";
 
 export default function Categories() {
   const [showModal, setShowModal] = useState(false);
@@ -57,7 +58,7 @@ export default function Categories() {
   }
 
   if (isLoadingHeaders || isLoadingGrouped) {
-    return <div className="text-white">Loading...</div>;
+    return <Loading />;
   }
 
   return (
@@ -96,13 +97,13 @@ export default function Categories() {
           New Category
         </button>
       </div>
- 
+
       {/* Categories section */}
       {sectionHeaders && sectionHeaders.length > 0 ? (
         sectionHeaders?.map((section) => {
           const items = dataGrouped?.[section.categoryType] ?? [];
 
-          return ( 
+          return (
             <CategorySection
               key={section.categoryType}
               categoryType={section.categoryType}
