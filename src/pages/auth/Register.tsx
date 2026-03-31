@@ -38,7 +38,7 @@ export default function Register() {
       // toast.success("Welcome 👋", {
       //   id: "register",
       // });
-      loginStore(data.token);
+      loginStore(data.token, data.user);
       navigate("/", { replace: true });
     },
     onError: (error: AxiosError<ApiError>) => {
