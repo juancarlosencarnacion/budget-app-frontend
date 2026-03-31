@@ -1,15 +1,10 @@
 import { create } from "zustand";
-
-interface User {
-  id: number;
-  firstname: string;
-  lastname: string;
-  email: string;
-}
+import type { User } from "../types/auth.types";
 
 interface AuthState {
   token: string | null;
   user: User | null;
+  // user: string
   isAuthenticated: boolean;
 
   login: (token: string, user: User) => void;

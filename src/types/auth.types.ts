@@ -1,3 +1,10 @@
+export interface User {
+  id: number;
+  firstname: string;
+  lastname: string;
+  email: string;
+}
+
 export interface LoginRequest {
   email: string;
   password: string;
@@ -5,7 +12,7 @@ export interface LoginRequest {
 
 export interface AuthResponse {
   token: string;
-  email: string;
+  user: User;
 }
 
 export interface RegisterRequest {
@@ -19,3 +26,4 @@ export interface ApiError {
   key: string;
   value: string
 }
+

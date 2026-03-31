@@ -20,10 +20,7 @@ export default function Login() {
   const mutation = useMutation({
     mutationFn: login,
     onSuccess: (data) => {
-      // toast.success("Welcome back 👋", {
-      //   id: "login",
-      // });
-      loginStore(data.token);
+      loginStore(data.token, data.user);
       navigate("/", { replace: true });
     },
     onError: () => {
@@ -35,14 +32,6 @@ export default function Login() {
 
   return (
     <div className="flex justify-between text-white h-screen bg-background px-8">
-      {/* <div className=" flex-1"> 
-        <div className="absolute inset-0 bg-linear-to-br from-primary/20 via-transparent to-chart-2/10" />
-        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-chart-2/10 rounded-full blur-3xl" />
-        <div>
-          prueba
-        </div>
-      </div> */}
 
       {/* RIGHT SIDE */}
       <div className="flex flex-col justify-center items-center flex-1">
