@@ -20,7 +20,7 @@ export default function Login() {
   const mutation = useMutation({
     mutationFn: login,
     onSuccess: (data) => {
-      loginStore(data.token, data.user);
+      loginStore(data.token);
       navigate("/", { replace: true });
     },
     onError: () => {
