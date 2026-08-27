@@ -12,8 +12,9 @@ function App() {
 
   useEffect(() => {
     const token = localStorage.getItem("token");
+    // const user = localStorage.getItem("user");
     if (token) {
-      login(token);
+      login(token );
     }
   }, [login]);
 
